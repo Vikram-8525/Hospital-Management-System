@@ -1,0 +1,355 @@
+/* =========================================
+   PUBLIC NAVBAR
+========================================= */
+
+.public-navbar {
+    min-height: 82px;
+    width: 100%;
+    padding: 14px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 18px rgba(15, 40, 60, 0.07);
+    box-sizing: border-box;
+}
+
+/* =========================================
+   BRAND
+========================================= */
+
+.public-navbar .public-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: #123047;
+    flex-shrink: 0;
+}
+
+.public-navbar .public-brand-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #e5f7f7;
+    color: #087f8c;
+}
+
+.public-navbar .public-brand h2 {
+    margin: 0;
+    font-size: 21px;
+}
+
+.public-navbar .public-brand span {
+    font-size: 10px;
+    color: #64748b;
+}
+
+/* =========================================
+   DESKTOP NAVIGATION
+========================================= */
+
+.public-navbar .public-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.public-navbar .public-nav-links > a {
+    color: #425466;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.public-navbar .public-nav-links > a:hover {
+    color: #087f8c;
+}
+
+/* =========================================
+   AUTH BUTTONS
+========================================= */
+
+.public-navbar .public-nav-actions,
+.public-navbar .public-mobile-actions {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.public-navbar .public-login-btn,
+.public-navbar .public-register-btn {
+    padding: 11px 21px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.public-navbar .public-login-btn {
+    color: #087f8c;
+    border: 1px solid #b7dfe0;
+    background: #ffffff;
+}
+
+.public-navbar .public-login-btn:hover,
+.public-navbar .public-login-btn.active {
+    background: #e5f7f7;
+}
+
+.public-navbar .public-register-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: #087f8c;
+    color: #ffffff;
+}
+
+.public-navbar .public-register-btn:hover,
+.public-navbar .public-register-btn.active {
+    background: #086b78;
+}
+
+/* =========================================
+   HAMBURGER BUTTON
+========================================= */
+
+.public-navbar .public-menu-toggle {
+    display: none;
+    width: 46px;
+    height: 46px;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #087f8c;
+    border-radius: 9px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.public-navbar .public-menu-toggle.active {
+    color: #087f8c;
+}
+
+/* MOBILE ACTIONS HIDDEN ON DESKTOP */
+
+.public-navbar .public-mobile-actions {
+    display: none;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 950px) {
+
+    .public-navbar {
+        padding: 14px 4%;
+        gap: 15px;
+    }
+
+    .public-navbar .public-nav-links {
+        gap: 14px;
+    }
+}
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+@media (max-width: 700px) {
+
+    .public-navbar {
+        min-height: 76px;
+        padding: 12px 5%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    /* BRAND */
+
+    .public-navbar .public-brand {
+        gap: 10px;
+    }
+
+    .public-navbar .public-brand-icon {
+        width: 46px;
+        height: 46px;
+    }
+
+    .public-navbar .public-brand h2 {
+        font-size: 19px;
+    }
+
+    .public-navbar .public-brand span {
+        font-size: 10px;
+    }
+
+    /* HAMBURGER */
+
+    .public-navbar .public-menu-toggle {
+        display: inline-flex !important;
+    }
+
+    /* HIDE DESKTOP AUTH BUTTONS */
+
+    .public-navbar > .public-nav-actions {
+        display: none !important;
+    }
+
+    /* DROPDOWN MENU */
+
+    .public-navbar .public-nav-links {
+        display: none !important;
+        order: 3;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        width: 100%;
+        margin: 0;
+        margin-top: 12px;
+        padding: 14px 0 8px;
+        background: #ffffff;
+        border-top: 1px solid #e8edef;
+        box-shadow: 0 12px 25px rgba(15, 40, 60, 0.06);
+    }
+
+    .public-navbar .public-nav-links.open {
+        display: flex !important;
+        animation: publicMenuSlide 0.22s ease;
+    }
+
+    /* NAVIGATION ROWS */
+
+    .public-navbar .public-nav-links > a {
+        display: flex;
+        align-items: center;
+        min-height: 68px;
+        width: 100%;
+        padding: 0 18px;
+        border-bottom: 1px solid #e9edef;
+        color: #425466;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        box-sizing: border-box;
+    }
+
+    .public-navbar .public-nav-links > a:hover,
+    .public-navbar .public-nav-links > a:active {
+        background: #f6fbfb;
+        color: #087f8c;
+    }
+
+    /* MOBILE AUTH BUTTONS */
+
+    .public-navbar .public-mobile-actions {
+        display: flex !important;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 12px;
+        padding: 25px 0 8px;
+        margin-top: 0;
+        border-top: none;
+    }
+
+    .public-navbar .public-mobile-actions a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 62px;
+        box-sizing: border-box;
+        border-radius: 11px;
+        font-size: 16px;
+    }
+
+    .public-navbar .public-mobile-actions .public-login-btn {
+        border: 1px solid #dce7e9;
+        background: #ffffff;
+        color: #087f8c;
+    }
+
+    .public-navbar .public-mobile-actions .public-register-btn {
+        background: #087f8c;
+        color: #ffffff;
+    }
+}
+
+/* =========================================
+   MENU ANIMATION
+========================================= */
+
+@keyframes publicMenuSlide {
+
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 390px) {
+
+    .public-navbar {
+        padding: 11px 5%;
+    }
+
+    .public-navbar .public-brand {
+        gap: 8px;
+    }
+
+    .public-navbar .public-brand-icon {
+        width: 43px;
+        height: 43px;
+    }
+
+    .public-navbar .public-brand h2 {
+        font-size: 17px;
+    }
+
+    .public-navbar .public-brand span {
+        font-size: 9px;
+    }
+
+    .public-navbar .public-menu-toggle {
+        width: 43px;
+        height: 43px;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .public-navbar .public-nav-links,
+    .public-navbar .public-nav-links > a,
+    .public-navbar .public-menu-toggle {
+        animation: none;
+        transition: none;
+    }
+}
