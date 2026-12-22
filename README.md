@@ -8,7 +8,13 @@ The system provides separate portals for **Admin, Doctor, and Patient** users wi
 
 ## 🌐 Live Project
 
-[HealthCare](https://mv-hospital.vercel.app)
+**Live Application:** [HealthCare - Hospital Management System](https://hospital-management-system-six-lemon.vercel.app/)
+
+**Backend API:** [Spring Boot Backend - Render](https://hospital-management-system-l5zq.onrender.com/)
+
+**Source Code:** [GitHub Repository](https://github.com/Vikram-8525/Hospital-Management-System)
+
+> Note: The backend is hosted on Render's free tier and may take approximately 50 seconds or more to respond after a period of inactivity.
 
 ---
 
@@ -42,6 +48,7 @@ The application follows a role-based architecture with separate **Admin, Doctor,
 - Token-Based Authorization
 - Logout
 - Duplicate Login Email Validation
+- Password Encryption using BCrypt
 
 ---
 
@@ -63,8 +70,6 @@ Admin can view:
 - Reports
 - Analytics
 
----
-
 ## 👨‍⚕️ Doctor Management
 
 Admin can:
@@ -80,8 +85,6 @@ Admin can:
 - Manage Doctor Contact Information
 - Manage Doctor Login Account
 
----
-
 ## 👥 Patient Management
 
 Admin can:
@@ -94,8 +97,6 @@ Admin can:
 - View Patient Medical Information
 - Manage Patient Records
 
----
-
 ## 🏢 Department Management
 
 Admin can:
@@ -106,8 +107,6 @@ Admin can:
 - Delete Department
 - Search Departments
 - Manage Department Information
-
----
 
 ## 📅 Appointment Management
 
@@ -131,8 +130,6 @@ COMPLETED
 CANCELLED
 ```
 
----
-
 ## 💊 Medicine Management
 
 Admin can:
@@ -151,8 +148,6 @@ Admin can:
 - Dosage
 - Frequency
 - Instructions
-
----
 
 ## 💳 Billing Management
 
@@ -183,8 +178,6 @@ Consultation Fee
 
 Payment information is maintained for each bill.
 
----
-
 ## 📄 Reports
 
 Admin can:
@@ -196,8 +189,6 @@ Admin can:
 - View Prescription Information
 - View Summary Information
 - Generate Report PDFs
-
----
 
 ## 📈 Analytics
 
@@ -211,8 +202,6 @@ Admin can view:
 - Prescription Statistics
 - Billing Information
 - Dashboard Analytics
-
----
 
 ## 👤 Admin Profile
 
@@ -239,10 +228,6 @@ Doctors can view:
 - Prescriptions
 - Upcoming Appointment Information
 
-The dashboard focuses on today's and upcoming appointment activities.
-
----
-
 ## 👥 Doctor Patients
 
 Doctors can:
@@ -253,8 +238,6 @@ Doctors can:
 - View Patient Contact Information
 - View Patient Medical Information
 - View Patient Appointment Information
-
----
 
 ## 📅 Doctor Appointments
 
@@ -293,8 +276,6 @@ PENDING
 CANCELLED
 ```
 
----
-
 ## 💊 Prescription Management
 
 Doctors can:
@@ -309,8 +290,6 @@ Doctors can:
 - Add Medicine Instructions
 - Manage Prescription Information
 
----
-
 ## 📄 Doctor Reports
 
 Doctors can:
@@ -321,8 +300,6 @@ Doctors can:
 - View Prescription Information
 - Generate Reports
 - Generate Report PDFs
-
----
 
 ## 👤 Doctor Profile
 
@@ -357,8 +334,6 @@ New patients can register by providing:
 
 The system validates the login email to prevent duplicate accounts.
 
----
-
 ## 📊 Patient Dashboard
 
 Patients can view:
@@ -378,8 +353,6 @@ Prescriptions
 Pending Bills
 ```
 
----
-
 ## 👨‍⚕️ Find Doctors
 
 Patients can:
@@ -392,8 +365,6 @@ Patients can:
 
 Doctors are displayed with pagination for easier navigation.
 
----
-
 ## 📅 Patient Appointments
 
 Patients can:
@@ -405,8 +376,6 @@ Patients can:
 - View Department Information
 - View Appointment Status
 - Cancel Appointments where applicable
-
----
 
 ## 💊 Patient Prescriptions
 
@@ -421,8 +390,6 @@ Patients can:
 - View Medicine Frequency
 - View Medicine Instructions
 - View Prescription PDFs
-
----
 
 ## 💳 Patient Billing
 
@@ -440,8 +407,6 @@ Patients can:
 - View Payment Status
 - View Payment Method
 - View Payment Date
-
----
 
 ## 👤 Patient Profile
 
@@ -516,22 +481,28 @@ Check User Role
 
 # 🏗️ Project Architecture
 
-The Hospital Management System is developed using a full-stack architecture.
+The Hospital Management System follows a full-stack architecture using React.js for the frontend, Spring Boot for the backend, and TiDB Cloud for database management.
 
 ```text
-Hospital Management System
-│
-├── Frontend
-│   └── React.js
-│
-├── Backend
-│   └── Spring Boot
-│
-└── Database
-    └── MySQL
+                 Hospital Management System
+                            |
+              +-------------+-------------+
+              |                           |
+          Frontend                    Backend
+          React.js                  Spring Boot
+              |                           |
+          Vercel                    Render
+              |                           |
+              +------ REST APIs ----------+
+                            |
+                        Database
+                       TiDB Cloud
+                   (MySQL Compatible)
 ```
 
-The application uses a REST API architecture for communication between the React frontend and Spring Boot backend.
+The React frontend communicates with the Spring Boot backend through REST APIs.
+
+The backend handles business logic, authentication, authorization, and database operations.
 
 ---
 
@@ -555,23 +526,91 @@ The application uses a REST API architecture for communication between the React
 - Spring Data JPA
 - Spring Security
 - JWT Authentication
+- BCrypt Password Encoding
 - Hibernate
 - Maven
 - REST API
 
 ## Database
 
-- MySQL 8
+- TiDB Cloud
+- MySQL-Compatible Database
 - MySQL Connector/J
+- JDBC
+
+## Deployment & Hosting
+
+- Vercel – Frontend Hosting
+- Render – Backend Hosting
+- TiDB Cloud – Cloud Database
+- Docker – Backend Containerization
+- GitHub – Source Code Management
 
 ## Development Tools
 
 - Visual Studio Code
 - Eclipse / Spring Tool Suite
 - Postman
-- MySQL
 - Git
 - GitHub
+- Maven
+- npm
+
+---
+
+# ☁️ Cloud Deployment
+
+The application is deployed using cloud hosting services.
+
+## Frontend Deployment – Vercel
+
+The React frontend is deployed on Vercel.
+
+**Live Frontend:**
+
+https://hospital-management-system-six-lemon.vercel.app/
+
+The frontend communicates with the deployed backend using an environment variable.
+
+```env
+REACT_APP_API_URL=https://hospital-management-system-l5zq.onrender.com/api
+```
+
+## Backend Deployment – Render
+
+The Spring Boot backend is deployed on Render using Docker.
+
+**Backend URL:**
+
+https://hospital-management-system-l5zq.onrender.com/
+
+The application uses the Render-provided `PORT` environment variable to configure its server port.
+
+## Database Deployment – TiDB Cloud
+
+The application uses TiDB Cloud as its managed cloud database.
+
+The backend connects to the database using environment-based configuration.
+
+Database credentials are maintained securely in the Render environment variables and are not committed to the GitHub repository.
+
+## Environment Configuration
+
+The backend uses the following environment variables:
+
+| Variable         | Purpose                    |
+| ---------------- | -------------------------- |
+| `DB_URL`         | Database connection URL    |
+| `DB_USERNAME`    | Database username          |
+| `DB_PASSWORD`    | Database password          |
+| `JWT_SECRET`     | JWT signing secret         |
+| `ADMIN_EMAIL`    | Admin login email          |
+| `ADMIN_PASSWORD` | Initial admin password     |
+| `MAIL_USERNAME`  | Email account username     |
+| `MAIL_PASSWORD`  | Email account app password |
+| `FRONTEND_URL`   | Deployed frontend URL      |
+
+Sensitive credentials are configured through the hosting platform's environment settings.
 
 ---
 
@@ -645,6 +684,7 @@ Hospital-Management-System/
 │   ├── 29-Patient_Profile.jpeg
 │   └── 30-Emergency_Page.jpeg
 │
+├── Dockerfile
 ├── .gitignore
 └── README.md
 ```
@@ -653,7 +693,7 @@ Hospital-Management-System/
 
 # 🗄️ Database
 
-The application uses MySQL to store hospital and user information.
+The application uses TiDB Cloud, a MySQL-compatible distributed SQL database, to store hospital and user information.
 
 ## Main Database Entities
 
@@ -717,6 +757,14 @@ Bill
 
 ## Base URL
 
+**Production:**
+
+```text
+https://hospital-management-system-l5zq.onrender.com/api
+```
+
+**Local Development:**
+
 ```text
 http://localhost:8080/api
 ```
@@ -726,11 +774,12 @@ http://localhost:8080/api
 ```text
 POST /auth/login
 POST /auth/register/patient
+POST /auth/forgot-password
+POST /auth/verify-reset-token
+POST /auth/reset-password
 ```
 
 The authentication system uses JWT tokens for securing protected APIs.
-
----
 
 ## 👨‍⚕️ Doctor Management
 
@@ -743,8 +792,6 @@ The application provides APIs for:
 - Doctor deletion
 - Doctor profile
 
----
-
 ## 👥 Patient Management
 
 The application provides APIs for:
@@ -755,8 +802,6 @@ The application provides APIs for:
 - Patient profile
 - Patient information
 
----
-
 ## 🏢 Department Management
 
 ```text
@@ -765,8 +810,6 @@ POST   /admin/departments
 PUT    /admin/departments/{id}
 DELETE /admin/departments/{id}
 ```
-
----
 
 ## 📅 Appointment Management
 
@@ -780,8 +823,6 @@ The application provides APIs for:
 - Complete Appointment
 - Cancel Appointment
 
----
-
 ## 💊 Prescription Management
 
 The application provides APIs for:
@@ -791,8 +832,6 @@ The application provides APIs for:
 - View Prescription Details
 - Update Prescription
 - Manage Prescription Medicines
-
----
 
 ## 💳 Billing
 
@@ -804,8 +843,6 @@ The application provides APIs for:
 - View Bill Details
 - Manage Payment Status
 - Manage Payment Information
-
----
 
 ## 📄 Reports
 
@@ -976,7 +1013,7 @@ Doctor Opens Appointment
 
 ---
 
-# ▶️ How to Run the Project
+# ▶️ How to Run the Project Locally
 
 ## 1. Clone the Repository
 
@@ -985,15 +1022,15 @@ git clone https://github.com/Vikram-8525/Hospital-Management-System.git
 cd Hospital-Management-System
 ```
 
-## 2. Configure MySQL
+## 2. Configure the Database
 
-Create the database:
+Create a local MySQL database:
 
 ```sql
 CREATE DATABASE hospital_db;
 ```
 
-Configure your MySQL username, password, and connection details in:
+Configure the database connection in:
 
 ```text
 backend/src/main/resources/application.properties
@@ -1007,7 +1044,9 @@ spring.datasource.username=root
 spring.datasource.password=your_password
 ```
 
-Update the database port, username, and password according to your local MySQL configuration.
+Set the required environment variables for the application, including the JWT secret and admin credentials.
+
+Do not commit actual passwords, database credentials, JWT secrets, or email app passwords to GitHub.
 
 ## 3. Run Backend
 
@@ -1021,6 +1060,12 @@ Run the Spring Boot application:
 
 ```bash
 mvn spring-boot:run
+```
+
+Alternatively, on Windows:
+
+```cmd
+mvnw.cmd spring-boot:run
 ```
 
 The backend runs on:
@@ -1043,6 +1088,12 @@ Install dependencies:
 npm install
 ```
 
+Configure the frontend API URL in a `.env` file:
+
+```env
+REACT_APP_API_URL=http://localhost:8080/api
+```
+
 Start the React application:
 
 ```bash
@@ -1060,7 +1111,6 @@ http://localhost:3000
 # 🎯 Future Enhancements
 
 - Online Payment Integration
-- Email Notifications
 - SMS Notifications
 - Advanced Hospital Analytics
 - Online Doctor Consultation
@@ -1070,9 +1120,6 @@ http://localhost:3000
 - Pharmacy Management
 - Hospital Staff Management
 - Advanced Appointment Scheduling
-- Cloud Deployment
-- Docker Support
-- Production Database Configuration
 - Mobile Application
 - Advanced Security Improvements
 
@@ -1084,10 +1131,14 @@ http://localhost:3000
 
 Full Stack Java Developer
 
-**React.js + Spring Boot + MySQL**
+**Java | Spring Boot | Microservices | React.js | SQL**
+
+GitHub: [Vikram-8525](https://github.com/Vikram-8525)
 
 ---
 
 # ⭐ Project
 
 If you find this project useful, consider giving it a star on GitHub.
+
+**Live Demo:** [HealthCare - Hospital Management System](https://hospital-management-system-six-lemon.vercel.app/)
