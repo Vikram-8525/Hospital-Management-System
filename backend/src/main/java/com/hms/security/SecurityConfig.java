@@ -102,7 +102,8 @@ public class SecurityConfig {
 
         configuration.setAllowedOrigins(
                 List.of(
-                        "http://localhost:3000"
+                        "http://localhost:3000",
+			"https://hospital-management-system-six-lemon.vercel.app"
                 )
         );
 
