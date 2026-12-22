@@ -1,68 +1,37 @@
+
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: "http://localhost:8080/api",
+    baseURL: process.env.REACT_APP_API_URL || "http://localhost:8080/api",
     headers: {
         "Content-Type": "application/json"
     }
 });
 
-
-/* =========================================
-   REQUEST INTERCEPTOR
-========================================= */
-
+/* REQUEST INTERCEPTOR */
 api.interceptors.request.use(
     (config) => {
-
-        const token =
-            localStorage.getItem("token");
+        const token = localStorage.getItem("token");
 
         if (token) {
-
-            config.headers.Authorization =
-                `Bearer ${token}`;
+            config.headers.Authorization = `Bearer ${token}`;
         }
 
         return config;
     },
-
-    (error) => {
-
-        return Promise.reject(error);
-    }
+    (error) => Promise.reject(error)
 );
 
-
-/* =========================================
-   RESPONSE INTERCEPTOR
-========================================= */
-
+/* RESPONSE INTERCEPTOR */
 api.interceptors.response.use(
-
-    (response) => {
-
-        return response;
-    },
-
+    (response) => response,
     (error) => {
-
         if (error.response?.status === 401) {
-
-            /*
-             * Do not automatically redirect here.
-             * AuthContext / ProtectedRoute handles
-             * authentication state.
-             */
-
-            console.warn(
-                "Unauthorized API request."
-            );
+            console.warn("Unauthorized API request.");
         }
 
         return Promise.reject(error);
     }
 );
-
 
 export default api;
