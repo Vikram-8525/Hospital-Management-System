@@ -1,3 +1,4 @@
+
 package com.hms.controller;
 
 import org.springframework.http.ResponseEntity;
@@ -21,22 +22,20 @@ public class ForgotPasswordController {
     public ForgotPasswordController(
             ForgotPasswordService forgotPasswordService) {
 
-        this.forgotPasswordService =
-                forgotPasswordService;
+        this.forgotPasswordService = forgotPasswordService;
     }
 
     // ==========================================
-    // VERIFY EMAIL
+    // FORGOT PASSWORD
     // ==========================================
 
     @PostMapping("/forgot-password")
     public ResponseEntity<String> forgotPassword(
             @Valid @RequestBody ForgotPasswordRequest request) {
 
-        String message =
-                forgotPasswordService.forgotPassword(
-                        request.getLoginEmail()
-                );
+        String message = forgotPasswordService.forgotPassword(
+                request.getLoginEmail()
+        );
 
         return ResponseEntity.ok(message);
     }
@@ -49,11 +48,11 @@ public class ForgotPasswordController {
     public ResponseEntity<String> resetPassword(
             @Valid @RequestBody ResetPasswordRequest request) {
 
-        String message =
-                forgotPasswordService.resetPassword(
-                        request.getLoginEmail(),
-                        request.getNewPassword()
-                );
+        String message = forgotPasswordService.resetPassword(
+                request.getLoginEmail(),
+                request.getToken(),
+                request.getNewPassword()
+        );
 
         return ResponseEntity.ok(message);
     }

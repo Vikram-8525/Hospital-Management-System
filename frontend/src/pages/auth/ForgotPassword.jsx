@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -6,23 +7,17 @@ import api from "../../services/api";
 import "../../styles/auth.css";
 import PublicNavbar from "../../components/common/PublicNavbar";
 
-
 function ForgotPassword() {
 
     const navigate = useNavigate();
 
-
     const [loginEmail, setLoginEmail] = useState("");
-
     const [loading, setLoading] = useState(false);
-
     const [error, setError] = useState("");
-
     const [success, setSuccess] = useState("");
 
-
     // =========================================
-    // VERIFY EMAIL
+    // SEND PASSWORD RESET EMAIL
     // =========================================
 
     const handleSubmit = async (e) => {
@@ -32,126 +27,39 @@ function ForgotPassword() {
         setError("");
         setSuccess("");
 
-
         // =========================================
         // VALIDATION
         // =========================================
 
         if (!loginEmail.trim()) {
 
-            setError(
-                "Email is required."
-            );
+            setError("Email is required.");
 
             return;
         }
-
 
         try {
 
             setLoading(true);
 
-
             // =========================================
-            // VERIFY EMAIL / CREATE RESET SESSION
+            // REQUEST PASSWORD RESET EMAIL
             // =========================================
 
-            const response =
-                await api.post(
-                    "/auth/forgot-password",
-                    {
-                        loginEmail:
-                            loginEmail.trim()
-                    }
-                );
-
-
-            console.log(
-                "Forgot password response:",
-                response.data
+            await api.post(
+                "/auth/forgot-password",
+                {
+                    loginEmail: loginEmail.trim()
+                }
             );
-
-
-            /*
-             * Backend returns the reset token.
-             *
-             * User does NOT need to see or enter it.
-             * We temporarily store it in sessionStorage.
-             */
-
-            let resetToken = "";
-
-
-            if (
-                typeof response.data === "string"
-            ) {
-
-                resetToken =
-                    response.data;
-
-            }
-
-            else if (
-                response.data?.token
-            ) {
-
-                resetToken =
-                    response.data.token;
-
-            }
-
-
-            if (!resetToken) {
-
-                setError(
-                    "Unable to create password reset session."
-                );
-
-                return;
-            }
-
-
-            // =========================================
-            // SAVE EMAIL
-            // =========================================
-
-            sessionStorage.setItem(
-                "resetEmail",
-                loginEmail.trim()
-            );
-
-
-            // =========================================
-            // SAVE RESET TOKEN
-            // =========================================
-
-            sessionStorage.setItem(
-                "resetToken",
-                resetToken
-            );
-
 
             // =========================================
             // SUCCESS
             // =========================================
 
             setSuccess(
-                "Email verified successfully. Redirecting to reset password..."
+                "If an enabled account exists with this email, you will receive a password reset link. Please check your inbox."
             );
-
-
-            // =========================================
-            // GO TO RESET PASSWORD
-            // =========================================
-
-            setTimeout(() => {
-
-                navigate(
-                    "/reset-password"
-                );
-
-            }, 1200);
-
 
         } catch (error) {
 
@@ -160,33 +68,24 @@ function ForgotPassword() {
                 error
             );
 
-
             let message =
-                "Unable to verify email. Please try again.";
-
+                "Unable to process your request. Please try again.";
 
             if (
-                typeof error.response?.data ===
-                "string"
+                typeof error.response?.data === "string"
             ) {
 
-                message =
-                    error.response.data;
+                message = error.response.data;
 
-            }
-
-            else if (
+            } else if (
                 error.response?.data?.message
             ) {
 
-                message =
-                    error.response.data.message;
+                message = error.response.data.message;
 
             }
 
-
             setError(message);
-
 
         } finally {
 
@@ -196,232 +95,187 @@ function ForgotPassword() {
 
     };
 
-
     // =========================================
     // RETURN
     // =========================================
 
     return (
-    <>
-        <PublicNavbar />
+        <>
+            <PublicNavbar />
 
-        <div className="auth-page">
+            <div className="auth-page">
 
-            <div className="auth-card">
-
-
-                {/* =================================
-                    LOGO
-                ================================= */}
-
-                <div className="auth-logo">
-
-                    <div className="auth-logo-icon">
-
-                        🏥
-
-                    </div>
-
-                </div>
-
-
-                {/* =================================
-                    HEADER
-                ================================= */}
-
-                <div className="auth-header">
-
-                    <h1>
-
-                        Forgot Password
-
-                    </h1>
-
-
-                    <p>
-
-                        Verify your hospital account email
-
-                    </p>
-
-                </div>
-
-
-                {/* =================================
-                    ERROR
-                ================================= */}
-
-                {error && (
-
-                    <div className="auth-error">
-
-                        ⚠️ {error}
-
-                    </div>
-
-                )}
-
-
-                {/* =================================
-                    SUCCESS
-                ================================= */}
-
-                {success && (
-
-                    <div className="auth-success">
-
-                        ✓ {success}
-
-                    </div>
-
-                )}
-
-
-                {/* =================================
-                    INFORMATION
-                ================================= */}
-
-                <div className="auth-info">
-
-                    Enter your login email to verify your
-                    account and continue to reset your password.
-
-                </div>
-
-
-                {/* =================================
-                    FORM
-                ================================= */}
-
-                <form
-                    className="auth-form"
-                    onSubmit={handleSubmit}
-                >
-
+                <div className="auth-card">
 
                     {/* =================================
-                        EMAIL
+                        LOGO
                     ================================= */}
 
-                    <div className="form-group">
+                    <div className="auth-logo">
 
-                        <label htmlFor="loginEmail">
-
-                            Login Email
-
-                        </label>
-
-
-                        <input
-                            id="loginEmail"
-                            type="email"
-                            name="loginEmail"
-                            placeholder="Enter your login email"
-                            value={loginEmail}
-                            onChange={(e) => {
-
-                                setLoginEmail(
-                                    e.target.value
-                                );
-
-                                setError("");
-                                setSuccess("");
-
-                            }}
-                            autoComplete="email"
-                        />
+                        <div className="auth-logo-icon">
+                            🏥
+                        </div>
 
                     </div>
 
-
                     {/* =================================
-                        VERIFY EMAIL BUTTON
+                        HEADER
                     ================================= */}
 
-                    <button
-                        type="submit"
-                        className="auth-primary-button"
-                        disabled={loading}
+                    <div className="auth-header">
+
+                        <h1>
+                            Forgot Password
+                        </h1>
+
+                        <p>
+                            Reset your hospital account password
+                        </p>
+
+                    </div>
+
+                    {/* =================================
+                        ERROR
+                    ================================= */}
+
+                    {error && (
+
+                        <div className="auth-error">
+                            ⚠️ {error}
+                        </div>
+
+                    )}
+
+                    {/* =================================
+                        SUCCESS
+                    ================================= */}
+
+                    {success && (
+
+                        <div className="auth-success">
+                            ✓ {success}
+                        </div>
+
+                    )}
+
+                    {/* =================================
+                        INFORMATION
+                    ================================= */}
+
+                    <div className="auth-info">
+
+                        Enter your registered login email.
+                        We will send you a secure password
+                        reset link.
+
+                    </div>
+
+                    {/* =================================
+                        FORM
+                    ================================= */}
+
+                    <form
+                        className="auth-form"
+                        onSubmit={handleSubmit}
                     >
 
-                        {loading
-                            ? "Verifying..."
-                            : "Verify Email"
-                        }
+                        {/* =================================
+                            EMAIL
+                        ================================= */}
+
+                        <div className="form-group">
+
+                            <label htmlFor="loginEmail">
+                                Login Email
+                            </label>
+
+                            <input
+                                id="loginEmail"
+                                type="email"
+                                name="loginEmail"
+                                placeholder="Enter your login email"
+                                value={loginEmail}
+                                onChange={(e) => {
+
+                                    setLoginEmail(
+                                        e.target.value
+                                    );
+
+                                    setError("");
+                                    setSuccess("");
+
+                                }}
+                                autoComplete="email"
+                                required
+                            />
+
+                        </div>
+
+                        {/* =================================
+                            SEND RESET LINK BUTTON
+                        ================================= */}
+
+                        <button
+                            type="submit"
+                            className="auth-primary-button"
+                            disabled={loading}
+                        >
+
+                            {loading
+                                ? "Sending..."
+                                : "Send Reset Link"
+                            }
+
+                        </button>
+
+                    </form>
+
+                    {/* =================================
+                        BACK TO LOGIN
+                    ================================= */}
+
+                    <div className="auth-divider">
+
+                        <span>
+                            Remember your password?
+                        </span>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        className="auth-secondary-button"
+                        onClick={() => navigate("/login")}
+                    >
+
+                        Back to Login
 
                     </button>
 
-                </form>
+                    {/* =================================
+                        FOOTER
+                    ================================= */}
 
+                    <div className="auth-footer">
 
-                {/* =================================
-                    BACK TO LOGIN
-                ================================= */}
+                        <p>
+                            Hospital Management System
+                        </p>
 
-                <div className="auth-divider">
+                        <span>
+                            Secure Healthcare Management
+                        </span>
 
-                    <span>
-
-                        Remember your password?
-
-                    </span>
-
-                </div>
-
-
-                <button
-                    type="button"
-                    className="auth-secondary-button"
-                    onClick={() => {
-
-                        sessionStorage.removeItem(
-                            "resetEmail"
-                        );
-
-                        sessionStorage.removeItem(
-                            "resetToken"
-                        );
-
-                        navigate("/login");
-
-                    }}
-                >
-
-                    Back to Login
-
-                </button>
-
-
-                {/* =================================
-                    FOOTER
-                ================================= */}
-
-                <div className="auth-footer">
-
-                    <p>
-
-                        Hospital Management System
-
-                    </p>
-
-
-                    <span>
-
-                        Secure Healthcare Management
-
-                    </span>
+                    </div>
 
                 </div>
 
             </div>
 
-        </div>
-
         </>
-
     );
 
 }
-
 
 export default ForgotPassword;

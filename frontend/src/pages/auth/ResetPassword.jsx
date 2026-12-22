@@ -1,32 +1,30 @@
+
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import {
+    useNavigate,
+    useSearchParams
+} from "react-router-dom";
 
 import api from "../../services/api";
 
 import "../../styles/auth.css";
 import PublicNavbar from "../../components/common/PublicNavbar";
 
-
 function ResetPassword() {
 
     const navigate = useNavigate();
 
+    // =========================================
+    // GET EMAIL AND RESET TOKEN FROM URL
+    // =========================================
 
-    // =========================================
-    // GET VERIFIED EMAIL
-    // =========================================
+    const [searchParams] = useSearchParams();
 
     const resetEmail =
-        sessionStorage.getItem("resetEmail") || "";
-
-
-    // =========================================
-    // GET RESET TOKEN
-    // =========================================
+        searchParams.get("email") || "";
 
     const resetToken =
-        sessionStorage.getItem("resetToken") || "";
-
+        searchParams.get("token") || "";
 
     // =========================================
     // FORM DATA
@@ -38,29 +36,24 @@ function ResetPassword() {
     ] = useState({
 
         newPassword: "",
-
         confirmPassword: ""
 
     });
-
 
     const [
         loading,
         setLoading
     ] = useState(false);
 
-
     const [
         error,
         setError
     ] = useState("");
 
-
     const [
         success,
         setSuccess
     ] = useState("");
-
 
     // =========================================
     // INPUT CHANGE
@@ -73,24 +66,19 @@ function ResetPassword() {
             value
         } = e.target;
 
-
         setFormData(
             (previous) => ({
 
                 ...previous,
-
                 [name]: value
 
             })
         );
 
-
         setError("");
-
         setSuccess("");
 
     };
-
 
     // =========================================
     // RESET PASSWORD
@@ -101,9 +89,7 @@ function ResetPassword() {
         e.preventDefault();
 
         setError("");
-
         setSuccess("");
-
 
         // =========================================
         // CHECK EMAIL
@@ -112,12 +98,11 @@ function ResetPassword() {
         if (!resetEmail) {
 
             setError(
-                "Password reset session has expired. Please start again."
+                "Invalid password reset link. Please request a new one."
             );
 
             return;
         }
-
 
         // =========================================
         // CHECK RESET TOKEN
@@ -126,12 +111,11 @@ function ResetPassword() {
         if (!resetToken) {
 
             setError(
-                "Password reset session has expired. Please start again."
+                "Invalid password reset link. Please request a new one."
             );
 
             return;
         }
-
 
         // =========================================
         // NEW PASSWORD VALIDATION
@@ -146,7 +130,6 @@ function ResetPassword() {
             return;
         }
 
-
         // =========================================
         // CONFIRM PASSWORD VALIDATION
         // =========================================
@@ -159,7 +142,6 @@ function ResetPassword() {
 
             return;
         }
-
 
         // =========================================
         // PASSWORD MATCH
@@ -177,7 +159,6 @@ function ResetPassword() {
             return;
         }
 
-
         // =========================================
         // PASSWORD LENGTH
         // =========================================
@@ -193,11 +174,9 @@ function ResetPassword() {
             return;
         }
 
-
         try {
 
             setLoading(true);
-
 
             // =========================================
             // RESET PASSWORD API
@@ -207,23 +186,16 @@ function ResetPassword() {
                 await api.post(
                     "/auth/reset-password",
                     {
-                        loginEmail:
-                            resetEmail,
-
-                        token:
-                            resetToken,
-
-                        newPassword:
-                            formData.newPassword
+                        loginEmail: resetEmail,
+                        token: resetToken,
+                        newPassword: formData.newPassword
                     }
                 );
-
 
             console.log(
                 "Reset password response:",
                 response.data
             );
-
 
             // =========================================
             // SUCCESS
@@ -236,20 +208,6 @@ function ResetPassword() {
                       "Password updated successfully."
             );
 
-
-            // =========================================
-            // CLEAR RESET SESSION
-            // =========================================
-
-            sessionStorage.removeItem(
-                "resetEmail"
-            );
-
-            sessionStorage.removeItem(
-                "resetToken"
-            );
-
-
             // =========================================
             // GO TO LOGIN
             // =========================================
@@ -260,7 +218,6 @@ function ResetPassword() {
 
             }, 1500);
 
-
         } catch (error) {
 
             console.error(
@@ -268,22 +225,17 @@ function ResetPassword() {
                 error
             );
 
-
             let message =
                 "Unable to reset password. Please try again.";
 
-
             if (
-                typeof error.response?.data ===
-                "string"
+                typeof error.response?.data === "string"
             ) {
 
                 message =
                     error.response.data;
 
-            }
-
-            else if (
+            } else if (
                 error.response?.data?.message
             ) {
 
@@ -292,9 +244,7 @@ function ResetPassword() {
 
             }
 
-
             setError(message);
-
 
         } finally {
 
@@ -304,276 +254,218 @@ function ResetPassword() {
 
     };
 
-
     // =========================================
     // BACK TO LOGIN
     // =========================================
 
     const handleBackToLogin = () => {
 
-        sessionStorage.removeItem(
-            "resetEmail"
-        );
-
-        sessionStorage.removeItem(
-            "resetToken"
-        );
-
         navigate("/login");
 
     };
-
 
     // =========================================
     // RETURN
     // =========================================
 
     return (
-    <>
-        <PublicNavbar />
+        <>
+            <PublicNavbar />
 
-        <div className="auth-page">
+            <div className="auth-page">
 
-            <div className="auth-card">
-
-
-                {/* =================================
-                    LOGO
-                ================================= */}
-
-                <div className="auth-logo">
-
-                    <div className="auth-logo-icon">
-
-                        🏥
-
-                    </div>
-
-                </div>
-
-
-                {/* =================================
-                    HEADER
-                ================================= */}
-
-                <div className="auth-header">
-
-                    <h1>
-
-                        Create New Password
-
-                    </h1>
-
-
-                    <p>
-
-                        Create a new password for your account
-
-                    </p>
-
-                </div>
-
-
-                {/* =================================
-                    ERROR
-                ================================= */}
-
-                {error && (
-
-                    <div className="auth-error">
-
-                        ⚠️ {error}
-
-                    </div>
-
-                )}
-
-
-                {/* =================================
-                    SUCCESS
-                ================================= */}
-
-                {success && (
-
-                    <div className="auth-success">
-
-                        ✓ {success}
-
-                    </div>
-
-                )}
-
-
-                {/* =================================
-                    ACCOUNT INFORMATION
-                ================================= */}
-
-                <div className="auth-info">
-
-                    <strong>
-
-                        Verified Account
-
-                    </strong>
-
-
-                    <br />
-
-
-                    {resetEmail ||
-                        "No verified account found."}
-
-                </div>
-
-
-                {/* =================================
-                    FORM
-                ================================= */}
-
-                <form
-                    className="auth-form"
-                    onSubmit={handleSubmit}
-                >
-
+                <div className="auth-card">
 
                     {/* =================================
-                        NEW PASSWORD
+                        LOGO
                     ================================= */}
 
-                    <div className="form-group">
+                    <div className="auth-logo">
 
-                        <label htmlFor="newPassword">
-
-                            New Password
-
-                        </label>
-
-
-                        <input
-                            id="newPassword"
-                            type="password"
-                            name="newPassword"
-                            placeholder="Enter new password"
-                            value={
-                                formData.newPassword
-                            }
-                            onChange={
-                                handleChange
-                            }
-                            autoComplete="new-password"
-                        />
+                        <div className="auth-logo-icon">
+                            🏥
+                        </div>
 
                     </div>
 
-
                     {/* =================================
-                        CONFIRM PASSWORD
+                        HEADER
                     ================================= */}
 
-                    <div className="form-group">
+                    <div className="auth-header">
 
-                        <label htmlFor="confirmPassword">
+                        <h1>
+                            Create New Password
+                        </h1>
 
-                            Confirm Password
-
-                        </label>
-
-
-                        <input
-                            id="confirmPassword"
-                            type="password"
-                            name="confirmPassword"
-                            placeholder="Confirm new password"
-                            value={
-                                formData.confirmPassword
-                            }
-                            onChange={
-                                handleChange
-                            }
-                            autoComplete="new-password"
-                        />
+                        <p>
+                            Create a new password for your account
+                        </p>
 
                     </div>
 
-
                     {/* =================================
-                        PASSWORD HINT
+                        ERROR
                     ================================= */}
 
-                    <div className="password-hint">
+                    {error && (
 
-                        Password must be at least 6 characters.
+                        <div className="auth-error">
+                            ⚠️ {error}
+                        </div>
+
+                    )}
+
+                    {/* =================================
+                        SUCCESS
+                    ================================= */}
+
+                    {success && (
+
+                        <div className="auth-success">
+                            ✓ {success}
+                        </div>
+
+                    )}
+
+                    {/* =================================
+                        ACCOUNT INFORMATION
+                    ================================= */}
+
+                    <div className="auth-info">
+
+                        <strong>
+                            Reset Password For
+                        </strong>
+
+                        <br />
+
+                        {resetEmail ||
+                            "No verified account found."}
 
                     </div>
 
+                    {/* =================================
+                        FORM
+                    ================================= */}
+
+                    <form
+                        className="auth-form"
+                        onSubmit={handleSubmit}
+                    >
+
+                        {/* =================================
+                            NEW PASSWORD
+                        ================================= */}
+
+                        <div className="form-group">
+
+                            <label htmlFor="newPassword">
+                                New Password
+                            </label>
+
+                            <input
+                                id="newPassword"
+                                type="password"
+                                name="newPassword"
+                                placeholder="Enter new password"
+                                value={formData.newPassword}
+                                onChange={handleChange}
+                                autoComplete="new-password"
+                                required
+                            />
+
+                        </div>
+
+                        {/* =================================
+                            CONFIRM PASSWORD
+                        ================================= */}
+
+                        <div className="form-group">
+
+                            <label htmlFor="confirmPassword">
+                                Confirm Password
+                            </label>
+
+                            <input
+                                id="confirmPassword"
+                                type="password"
+                                name="confirmPassword"
+                                placeholder="Confirm new password"
+                                value={formData.confirmPassword}
+                                onChange={handleChange}
+                                autoComplete="new-password"
+                                required
+                            />
+
+                        </div>
+
+                        {/* =================================
+                            PASSWORD HINT
+                        ================================= */}
+
+                        <div className="password-hint">
+
+                            Password must be at least 6 characters.
+
+                        </div>
+
+                        {/* =================================
+                            UPDATE PASSWORD BUTTON
+                        ================================= */}
+
+                        <button
+                            type="submit"
+                            className="auth-primary-button"
+                            disabled={loading}
+                        >
+
+                            {loading
+                                ? "Updating..."
+                                : "Update Password"
+                            }
+
+                        </button>
+
+                    </form>
 
                     {/* =================================
-                        UPDATE PASSWORD BUTTON
+                        BACK TO LOGIN
                     ================================= */}
 
                     <button
-                        type="submit"
-                        className="auth-primary-button"
-                        disabled={loading}
+                        type="button"
+                        className="auth-secondary-button"
+                        onClick={handleBackToLogin}
                     >
 
-                        {loading
-                            ? "Updating..."
-                            : "Update Password"
-                        }
+                        Back to Login
 
                     </button>
 
-                </form>
+                    {/* =================================
+                        FOOTER
+                    ================================= */}
 
+                    <div className="auth-footer">
 
-                {/* =================================
-                    BACK TO LOGIN
-                ================================= */}
+                        <p>
+                            Hospital Management System
+                        </p>
 
-                <button
-                    type="button"
-                    className="auth-secondary-button"
-                    onClick={
-                        handleBackToLogin
-                    }
-                >
+                        <span>
+                            Secure Healthcare Management
+                        </span>
 
-                    Back to Login
-
-                </button>
-
-
-                {/* =================================
-                    FOOTER
-                ================================= */}
-
-                <div className="auth-footer">
-
-                    <p>
-
-                        Hospital Management System
-
-                    </p>
-
-
-                    <span>
-
-                        Secure Healthcare Management
-
-                    </span>
+                    </div>
 
                 </div>
 
             </div>
 
-        </div>
-
         </>
-
     );
 
 }
-
 
 export default ResetPassword;
